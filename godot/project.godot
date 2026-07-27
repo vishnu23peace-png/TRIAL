@@ -1,0 +1,66 @@
+; Engine configuration file.
+; Pixel-perfect 2D starter — see ../docs/engine-and-art-direction.md
+;
+; Native resolution 384x216:
+;   x2 = 768x432   x3 = 1152x648   x5 = 1920x1080 (1080p)   x10 = 3840x2160 (4K)
+; Every common display scales by a whole number, so nothing is ever blurred.
+
+config_version=5
+
+[application]
+
+config/name="TRIAL"
+config/description="Pixel-art 2D action prototype."
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+
+; The world is rendered at this size, then upscaled as a whole frame.
+window/size/viewport_width=384
+window/size/viewport_height=216
+
+; What the editor/desktop window actually opens at (4x native).
+window/size/window_width_override=1536
+window/size/window_height_override=864
+
+; "viewport" renders at native res then scales the result — the correct mode
+; for pixel art. ("canvas_items" would render UI at full res instead.)
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+
+; Integer-only scaling. Letterboxes rather than producing half-pixels.
+window/stretch/scale_mode="integer"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+; 0 = Nearest. Hard pixel edges instead of bilinear blur.
+textures/canvas_textures/default_texture_filter=0
+
+; Keep every sprite and vertex on whole-pixel positions so the world does not
+; crawl or shimmer when the camera moves.
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+
+; Anti-aliasing actively fights pixel art. Off.
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+
+; Forward+ is required for 2D glow / HDR (explosion bloom).
+; Switch both to "mobile" if you target phones or Switch.
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+
+[importer_defaults]
+
+; Every texture imported into this project defaults to nearest-neighbour with
+; no mipmaps — so you cannot accidentally add a blurry sprite.
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false,
+"process/fix_alpha_border": true
+}

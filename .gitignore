@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Godot 4+
+godot/.godot/
+godot/android/
+godot/export.cfg
+godot/export_presets.cfg
+*.translation
